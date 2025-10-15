@@ -1,0 +1,36 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title class="titulo-centrado">Historial de lecturas</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">listado_esp32</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+
+  <div class="contenedor-cards">
+
+    <div class="cards-container">
+      @for (medicion of mediciones; track medicion.dispositivo_id) {
+        <ion-card class="info-card">
+          <ion-card-content>
+            <p><strong>Id :</strong> {{ medicion.id }}</p>
+            <p><strong>Dispositivo:</strong> {{ medicion.dispositivo_id }}</p>
+            <p><strong>Temperatura:</strong> {{ medicion.temperatura }} °C</p>
+            <p><strong>Humedad:</strong> {{ medicion.humedad }} %</p>
+            <p><strong>Fecha:</strong> {{ medicion.timestamp | personalizarFecha}}</p>
+          </ion-card-content>
+        </ion-card>
+      }@empty {
+      <p>No hay dispositivos!</p>
+  }
+    </div>
+
+  </div>
+
+
+</ion-content>
